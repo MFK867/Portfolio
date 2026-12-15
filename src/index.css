@@ -4,16 +4,22 @@
 
 @layer base {
   html {
-    background-color: #0a0a0c;
-    color: #f5f5f7;
+    background-color: #0b0b0c;
+    color: #f3f3f0;
     scroll-behavior: smooth;
-    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   }
 
   body {
-    background-color: #0a0a0c;
-    color: #f5f5f7;
+    background-color: #0b0b0c;
+    color: #f3f3f0;
     overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Bricolage Grotesque', system-ui, sans-serif;
   }
 
   ::selection {
@@ -22,56 +28,16 @@
   }
 }
 
-/* Editorial architectural hairline grid that fades seamlessly */
-.bg-architectural-grid {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.038) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.038) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000 35%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000 35%, transparent 100%);
-}
-
-/* Signature Folioxa warm ember studio spotlight */
-.hero-ember-glow {
-  background: radial-gradient(
-    ellipse 62% 42% at 50% -6%,
-    rgba(255, 85, 0, 0.19) 0%,
-    rgba(255, 85, 0, 0.06) 42%,
-    rgba(10, 10, 12, 0) 76%
-  );
-}
-
-.cta-ember-glow {
-  background: radial-gradient(
-    ellipse 68% 65% at 50% 108%,
-    rgba(255, 85, 0, 0.24) 0%,
-    rgba(255, 85, 0, 0.07) 48%,
-    rgba(17, 17, 20, 0) 80%
-  );
-}
-
-/* Subtle noise grain overlay for editorial matte finish */
-.noise-overlay {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
-}
-
-/* Marquee pause on hover */
-.marquee-track:hover .animate-marquee {
-  animation-play-state: paused;
-}
-
-/* Custom sleek scrollbar */
+/* Crisp matte scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0a0a0c;
+  background: #0b0b0c;
 }
 ::-webkit-scrollbar-thumb {
-  background: #232329;
-  border-radius: 999px;
+  background: #27272c;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #35353e;
+  background: #3a3a42;
 }
