@@ -1,4 +1,4 @@
-export type ProjectCategory = 'All' | 'AI & Automation' | 'Full-Stack' | 'Security';
+export type ProjectCategory = 'All' | 'AI & Multi-Agent' | 'Full-Stack & Systems' | 'Security & Research';
 
 export type ProjectVisualType =
   | 'placement-ai'
@@ -26,6 +26,7 @@ export interface ProjectItem {
   visualType: ProjectVisualType;
   liveUrl?: string;
   githubUrl?: string;
+  featured?: boolean;
 }
 
 export interface ExperienceItem {
@@ -34,15 +35,18 @@ export interface ExperienceItem {
   role: string;
   period: string;
   location: string;
+  type: string;
+  summary: string;
   achievements: string[];
   stack: string[];
 }
 
-export interface CapabilityRow {
+export interface ServiceItem {
   number: string;
   title: string;
-  detail: string;
-  tools: string;
+  description: string;
+  deliverables: string[];
+  icon: 'workflow' | 'code' | 'eye' | 'shield';
 }
 
 export interface FaqItem {
@@ -50,10 +54,28 @@ export interface FaqItem {
   answer: string;
 }
 
+export interface PublicationItem {
+  id: string;
+  number: string;
+  title: string;
+  venue: string;
+  year: string;
+  status: 'Accepted' | 'Manuscript';
+  statusLabel: string;
+  domain: string;
+  authors: string;
+  abstract: string;
+  metrics?: { value: string; label: string }[];
+  tags: string[];
+  featured?: boolean;
+}
+
 export const PROFILE = {
   name: 'Muhammad Faisal Kamran',
   shortName: 'Faisal Kamran',
-  role: 'AI Automation & Full-Stack Developer',
+  monogram: 'MFK',
+  role: 'AI Developer, Full-Stack Engineer & Researcher',
+  tagline: 'Building production AI systems & software that actually ships.',
   location: 'Faisalabad, Pakistan',
   timezone: 'Asia/Karachi',
   email: 'mfaisalkamran709@gmail.com',
@@ -64,153 +86,182 @@ export const PROFILE = {
   linkedinUrl: 'https://www.linkedin.com/in/faisal-kamran-332671374',
   cvPath: '/Muhammad_Faisal_Kamran_CV.pdf',
   portraitPath: '/assets/profile.png',
-  bio: 'BS Artificial Intelligence student at The University of Faisalabad (CGPA 3.53) and 28th IEEE INMIC 2026 co-author. I build multi-agent N8N workflows, FastAPI and Laravel AI backends, and React/NestJS web software that holds up under real traffic.',
+  availability: 'Available for AI & Full-Stack Roles',
+  intro:
+    "I'm Muhammad Faisal Kamran, an AI Developer, Full-Stack Engineer, and Researcher. I build intelligent applications, automate complex workflows, and develop scalable digital solutions that solve real-world problems.",
   languages: ['English', 'Urdu'],
   interests: ['Sports', 'Gaming'],
 };
+
+export const STACK_MARQUEE = [
+  'OpenAI o3',
+  'N8N Multi-Agent',
+  'LangChain',
+  'FastAPI',
+  'React 19',
+  'TypeScript',
+  'NestJS',
+  'Laravel 12',
+  'Electron',
+  'MediaPipe',
+  'OpenCV',
+  'Groq AI',
+  'Ollama',
+  'PostgreSQL',
+  'Supabase',
+  'Playwright',
+  'Grafana k6',
+  'Volatility 3',
+  'Ghidra',
+  'Vercel',
+];
 
 export const PROJECTS: ProjectItem[] = [
   {
     id: 'placement-bureau-ai',
     number: '01',
     title: 'Placement Bureau AI Suite',
-    subtitle: 'Two live FastAPI services running behind Laravel 12 on pb.tuf.edu.pk',
-    category: 'AI & Automation',
+    subtitle: 'Production FastAPI + Computer Vision Microservices for TUF',
+    category: 'AI & Multi-Agent',
     year: '2026',
-    role: 'AI & Backend Developer',
-    client: 'The University of Faisalabad',
+    role: 'AI & Backend Engineer',
+    client: 'The University of Faisalabad (pb.tuf.edu.pk)',
     summary:
-      'Writes tailored 60–70 word student CV summaries via Groq with local Ollama fallback, and validates student portraits with a 9-point MediaPipe, OpenCV, and u2net computer-vision check.',
+      'Production dual-API intelligence layer powering The University of Faisalabad’s official student placement portal—combining LLM resume narrative synthesis with an automated 9-point computer-vision portrait validation pipeline.',
     challenge:
-      'Graduating students uploaded inconsistent CV summaries and unusable portraits (bad lighting, angled heads, cluttered backgrounds) that campus staff had to review manually.',
+      'Thousands of graduating students submitted inconsistent CV summaries and non-compliant portraits (bad lighting, off-angle head poses, cluttered backgrounds), slowing down campus recruitment.',
     solution:
-      'Built two FastAPI microservices wired into Laravel 12 on pb.tuf.edu.pk: a multi-model Groq (qwen3.8-27b, gpt-oss-20b/120b) summary generator that falls back to local Ollama (llama3.2:3b), and a MediaPipe Face Mesh + OpenCV 3D pose + rembg u2net portrait validator.',
+      'Deployed two decoupled FastAPI services behind Laravel 12 on pb.tuf.edu.pk: a multi-model Groq/Ollama summary engine with zero-downtime local fallback and a MediaPipe + OpenCV + rembg u2net portrait verifier.',
     metrics: [
-      { label: 'Vision checks', value: '9-point pipeline' },
-      { label: 'Summary variants', value: '6 tracks × 10 styles' },
-      { label: 'Fallback chain', value: 'Groq → Ollama' },
+      { label: 'CV Photo Checks', value: '9-Point CV' },
+      { label: 'Career Tracks', value: '6 × 10 Styles' },
+      { label: 'Inference Fallback', value: 'Groq → Ollama' },
     ],
     highlights: [
-      'Generates 60–70 word summaries across 6 career tracks and 10 writing styles in production on pb.tuf.edu.pk.',
-      'Checks 3D head pose, face framing, blur, and lighting before stripping backgrounds with rembg u2net.',
-      'Falls back locally to Ollama llama3.2:3b whenever cloud API limits hit.',
+      'CV "About Me" Generator API using Groq (qwen/qwen3.8-27b, gpt-oss-20b/120b) with local Ollama (llama3.2:3b) fallback for 60–70 word tailored summaries.',
+      'CV Photo Validator API executing 9-point validation: MediaPipe Face Mesh, OpenCV 3D head-pose estimation, blur/lighting thresholds, and rembg u2net background removal.',
+      'Integrated seamlessly into Laravel 12 CvApiService in live university production at pb.tuf.edu.pk.',
     ],
     stack: ['Laravel 12', 'FastAPI', 'Groq AI', 'Ollama', 'MediaPipe', 'OpenCV', 'rembg'],
     visualType: 'placement-ai',
     liveUrl: 'https://pb.tuf.edu.pk',
     githubUrl: 'https://github.com/MFK867/CV-Image-Checker',
+    featured: true,
   },
   {
     id: 'nexashield-browser',
     number: '02',
     title: 'NexaShield Anti-Detect Browser',
-    subtitle: 'Local-first Chromium desktop browser for isolated profiles & automation (FYP)',
-    category: 'Full-Stack',
+    subtitle: 'Local-First Privacy Chromium Browser & CDP Automation Engine (FYP)',
+    category: 'Full-Stack & Systems',
     year: '2026',
-    role: 'Lead Developer (FYP)',
-    client: 'BS AI Final Year Project',
+    role: 'Lead Architect (Final Year Project)',
+    client: 'BS AI Capstone — TUF',
     summary:
-      'Desktop Electron + React 18 browser that sandboxes profiles on disk, spoofs Canvas/WebGL/Audio/Font fingerprints deterministically, routes SOCKS5/HTTP GeoIP proxies, and exposes a local REST + CDP server on :9320.',
+      'Desktop Chromium browser engineered with Electron, TypeScript, and React 18 delivering deterministic hardware fingerprint spoofing, isolated profile sandboxes, live GeoIP proxy binding, and an encrypted local vault.',
     challenge:
-      'Most anti-detect browsers lock profiles in remote subscriptions and produce mismatched hardware fingerprints that fail cross-probe checks.',
+      'Commercial anti-detect browsers rely on opaque cloud subscriptions, lack deterministic cross-probe consistency, and expose sensitive session credentials to remote servers.',
     solution:
-      'Built a local-first Electron multi-process app with per-profile disk sandboxes, seeded PRNG fingerprint emulation, a 70+ rule EasyList tracker blocker, an AES-256-GCM vault (100k PBKDF2), and Playwright-compatible CDP automation verified across Epics A–H.',
+      'Architected a local-first Electron multi-process runtime with per-profile disk sandboxing, PRNG-seeded Canvas/WebGL/Audio/Font-Guard/Client-Hints spoofing, AES-256-GCM vaulting, and a local REST + CDP server (:9320).',
     metrics: [
-      { label: 'Local vault', value: 'AES-256-GCM' },
-      { label: 'Tracker blocker', value: '70+ EasyList rules' },
-      { label: 'Test suites', value: 'Epics A–H passed' },
+      { label: 'Vault Cipher', value: 'AES-256-GCM' },
+      { label: 'Tracker Rules', value: '70+ EasyList' },
+      { label: 'Verification', value: 'Epics A–H' },
     ],
     highlights: [
-      'Deterministic Canvas, WebGL, AudioContext, Client-Hints, and Font-Guard emulation validated against OS/GPU consistency rules.',
-      'Live GeoIP lookup for SOCKS5/HTTP proxies with timezone and locale sync plus WebRTC leak flags.',
-      'Local REST + CDP endpoint on 127.0.0.1:9320 for scripted Playwright workflows.',
+      'Deterministic Canvas, WebGL, AudioContext, Client-Hints, and Font-Guard emulation validated against cross-OS hardware consistency matrices.',
+      'Live GeoIP SOCKS5/HTTP proxy manager with automatic timezone/locale alignment and WebRTC leak prevention.',
+      'AES-256-GCM credential vault (100,000 PBKDF2 iterations) + local REST & Chrome DevTools Protocol server (:9320) compatible with Playwright.',
     ],
     stack: ['Electron', 'TypeScript', 'React 18', 'Playwright', 'SQLite', 'CDP', 'AES-256-GCM'],
     visualType: 'nexashield',
     githubUrl: 'https://github.com/MFK867',
+    featured: true,
   },
   {
     id: 'autonomous-ai-cfo',
     number: '03',
-    title: 'AI CFO & Financial Operations System',
-    subtitle: '16-node hierarchical N8N + LangChain workflow led by OpenAI o3',
-    category: 'AI & Automation',
+    title: 'Autonomous AI CFO Multi-Agent System',
+    subtitle: '16-Node Hierarchical Financial Operations Architecture',
+    category: 'AI & Multi-Agent',
     year: '2026',
-    role: 'Workflow Architect',
-    client: 'N8N Multi-Agent Showcase',
+    role: 'AI Automation Architect',
+    client: 'Enterprise Finance Automation Showcase',
     summary:
-      'Routes executive finance questions through an OpenAI o3 coordinator to six specialist GPT-4.1-mini agents (Planning, Accounting, Treasury, Analysis, Investment/Risk, Audit) to output P&L, DCF/IRR, and compliance reports.',
+      'Hierarchical N8N & LangChain multi-agent system where an apex OpenAI o3 CFO agent orchestrates six specialized sub-agents to deliver executive-ready P&L, DCF/IRR valuation, and audit reports on demand.',
     challenge:
-      'Single-prompt finance bots mix up accounting rules, cash-flow math, and risk assumptions when asked multi-part executive questions.',
+      'Single-prompt LLM assistants hallucinate complex financial computations and fail to separate accounting, treasury, risk modeling, and compliance reasoning.',
     solution:
-      'Split responsibilities across a 16-node hierarchical N8N graph: an apex OpenAI o3 CFO agent (toolThink) plans the analysis and delegates each calculation to one of six narrow GPT-4.1-mini sub-agents.',
+      'Engineered a 16-node hierarchical N8N workflow pairing an OpenAI o3 orchestrator (toolThink) with 6 focused GPT-4.1-mini specialist agents: Planning, Accounting, Treasury, Analysis, Investment/Risk, and Audit.',
     metrics: [
-      { label: 'Workflow graph', value: '16 nodes' },
-      { label: 'Sub-agents', value: '6 specialists' },
-      { label: 'Orchestrator', value: 'OpenAI o3' },
+      { label: 'Workflow Graph', value: '16 Nodes' },
+      { label: 'Specialist Agents', value: '6 Sub-Agents' },
+      { label: 'Apex Reasoning', value: 'OpenAI o3' },
     ],
     highlights: [
-      'Separates Planning, Accounting, Treasury, Analysis, Investment/Risk, and Audit into dedicated tool-calling agents.',
-      'Produces conversational P&L breakdowns, DCF/IRR summaries, and audit checks from natural-language prompts.',
-      'Built modularly in N8N so teams can connect existing ledgers, spreadsheets, or chat channels.',
+      'Apex OpenAI o3 CFO orchestrator delegates multi-domain executive questions across 6 specialized financial sub-agents via structured tool-calling.',
+      'Generates conversational P&L breakdowns, cash runway forecasts, DCF/IRR analyses, and internal audit/compliance summaries.',
+      'Modular N8N architecture designed for plug-and-play ERP, accounting ledger, and executive Slack/chat delivery.',
     ],
-    stack: ['N8N', 'LangChain', 'OpenAI o3', 'GPT-4.1-mini', 'Tool Calling'],
+    stack: ['N8N', 'LangChain', 'OpenAI o3', 'GPT-4.1-mini', 'Multi-Agent', 'Tool Calling'],
     visualType: 'ai-cfo',
     githubUrl: 'https://github.com/MFK867/N8N',
+    featured: true,
   },
   {
     id: 'seo-keyword-pipeline',
     number: '04',
-    title: 'SEO Keyword Extractor Pipeline',
-    subtitle: '12-node N8N scraper turning any competitor URL into 90 ranked keywords in Airtable',
-    category: 'AI & Automation',
+    title: 'AI SEO Keyword & Content Intelligence',
+    subtitle: 'Autonomous Competitor Scraping & Dual-Agent Airtable Pipeline',
+    category: 'AI & Multi-Agent',
     year: '2026',
-    role: 'Automation Developer',
-    client: 'Content & SEO Workflow',
+    role: 'Automation Engineer',
+    client: 'Digital Marketing Intelligence Pipeline',
     summary:
-      'Triggered from a web form, fetches competitor HTML, strips scripts and DOM noise in JavaScript, and runs two GPT-4o-mini LangChain agents to write topic hierarchies and 90 intent-ranked keywords straight into Airtable.',
+      '12-node N8N intelligence pipeline triggered by a clean web form that scrapes competitor pages, sanitizes DOM noise in JavaScript, and dispatches dual GPT-4o-mini agents to populate Airtable with 90 intent-ranked keywords.',
     challenge:
-      'Auditing competitor pages by hand takes hours per URL and sends bloated raw HTML into LLM prompts, wasting tokens on navigation and script tags.',
+      'Manual competitor keyword research and topic clustering across client URLs takes hours per domain and produces inconsistent search-intent taxonomies.',
     solution:
-      'Wrote a JavaScript DOM sanitizer inside a 12-node N8N workflow so dual GPT-4o-mini agents receive clean page text and write structured topic trees plus 90 intent-scored keywords directly into Airtable.',
+      'Built an end-to-end N8N form-driven scraper with custom JavaScript HTML/script stripping feeding two parallel GPT-4o-mini LangChain agents for semantic hierarchy extraction and 90-keyword intent ranking directly into Airtable.',
     metrics: [
-      { label: 'Output per URL', value: '90 ranked keywords' },
-      { label: 'Pipeline size', value: '12 N8N nodes' },
-      { label: 'Destination', value: 'Airtable sync' },
+      { label: 'Output / URL', value: '90 Keywords' },
+      { label: 'Workflow Size', value: '12 Nodes' },
+      { label: 'LLM Pipeline', value: 'Dual GPT-4o' },
     ],
     highlights: [
-      'Web form trigger accepts any target URL and removes script, style, and boilerplate DOM noise before inference.',
-      'Dual GPT-4o-mini LangChain agents separate topical hierarchy extraction from search-intent keyword scoring.',
-      'Writes clean, queryable records straight into Airtable without manual CSV exports.',
+      'Fetches live competitor HTML via web form trigger and strips scripts, CSS, and structural DOM noise in custom JavaScript nodes.',
+      'Dual GPT-4o-mini LangChain agents independently synthesize semantic topic hierarchies and intent-ranked keyword clusters.',
+      'Automatically writes normalized, actionable keyword intelligence records directly into structured Airtable bases.',
     ],
     stack: ['N8N', 'GPT-4o-mini', 'LangChain', 'JavaScript', 'Airtable', 'Web Scraping'],
     visualType: 'seo-pipeline',
     githubUrl: 'https://github.com/MFK867/N8N',
+    featured: true,
   },
   {
     id: 'enterprise-pos-suite',
     number: '05',
     title: '29-Module Multi-Tenant Enterprise POS',
-    subtitle: 'AI query/fraud modules, FBR/PRAL fiscal state machines & k6 load testing at Almaec',
-    category: 'Full-Stack',
+    subtitle: 'Fiscal State Machines, AI Query/Fraud Modules & 300-VU Load Testing',
+    category: 'Full-Stack & Systems',
     year: '2026',
     role: 'AI Developer Intern',
     client: 'Almaec (On-site)',
     summary:
-      'Contributed AI query and fraud modules plus Jest-tested FBR/PRAL fiscal state machines to a 29-module NestJS + React POS, passing 100% Playwright UI QA and 1,245 transactions across 300 concurrent users in Grafana k6.',
+      'Core engineering contributions to a 29-module multi-tenant Enterprise POS platform (NestJS, React, PostgreSQL/SQLite WAL), validated with 100% Playwright UI QA and 300-concurrent-user Grafana k6 load benchmarks.',
     challenge:
-      'Retail POS software in Pakistan must enforce strict FBR/PRAL fiscal states and stay responsive when hundreds of terminals check out at once.',
+      'Multi-tenant retail POS platforms require airtight Pakistani FBR/PRAL fiscal compliance state machines, anomaly detection, and guaranteed throughput under peak checkout bursts.',
     solution:
-      'Implemented AI query and fraud modules alongside Jest-verified fiscal state machines on NestJS, SQLite WAL, and PostgreSQL, then verified UI flows in Playwright and stressed the API with Grafana k6 to 300 VUs.',
+      'Designed AI query & fraud detection modules alongside Jest-verified FBR/PRAL fiscal state machines, executed full Playwright E2E coverage, and load-tested 1,245 transactions across 300 virtual users at 100% success.',
     metrics: [
-      { label: 'Load test (k6)', value: '300 VUs · 100%' },
-      { label: 'Transactions', value: '1,245 passed' },
-      { label: 'Codebase', value: '29 modules' },
+      { label: 'Load Benchmark', value: '300 VUs · 100%' },
+      { label: 'Transactions', value: '1,245 Passed' },
+      { label: 'Platform Scale', value: '29 Modules' },
     ],
     highlights: [
-      'Hit 100% pass rate on Playwright end-to-end UI tests and 1,245/1,245 transactions at 300 concurrent users in Grafana k6.',
-      'Designed Jest-tested FBR/PRAL fiscal state transitions and AI query/fraud checks in NestJS & TypeScript.',
-      'Also shipped React 19 + Vite + Supabase corporate sites (Almaec, Alliance Media, Uresoft), a custom WordPress React theme, and serverless Vercel email APIs.',
+      'Designed AI natural-language query & fraud detection modules plus FBR/PRAL fiscal state machines backed by Jest unit tests.',
+      'Achieved 100% Playwright UI QA pass rate and verified 1,245 concurrent transactions across 300 VUs in Grafana k6 with zero failures.',
+      'Delivered React 19 + Vite + Supabase corporate sites (Almaec, Alliance Media, Uresoft), a custom WordPress React theme, and Vercel serverless email APIs.',
     ],
     stack: ['NestJS', 'TypeScript', 'React 19', 'PostgreSQL', 'SQLite WAL', 'Playwright', 'Grafana k6', 'Jest'],
     visualType: 'enterprise-pos',
@@ -218,61 +269,81 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'zeroday-dfir-suite',
     number: '06',
-    title: 'Six End-to-End DFIR Investigations',
-    subtitle: 'Memory forensics, malware reversing, disk/mobile triage & PCAP carving',
-    category: 'Security',
+    title: 'DFIR & Malware Forensics Investigations',
+    subtitle: 'Six End-to-End Incident Response Cases — Memory, Disk, Mobile & PCAP',
+    category: 'Security & Research',
     year: '2026',
     role: 'Digital Forensics Intern (Dept. 06)',
-    client: 'ZeroDay Reapers × TheXSSRat',
+    client: 'ZeroDay Reapers (× TheXSSRat)',
     summary:
-      'Completed six full incident-response investigations spanning Stuxnet RAM dumps in Volatility 3 & YARA, static/dynamic reversing in Ghidra & x64dbg, disk/Android timelines in Autopsy/Plaso/ALEAPP, and PCAP carving in Wireshark & Zeek.',
+      'Executed six full-lifecycle digital forensics and incident response (DFIR) investigations covering Stuxnet volatile memory forensics, static/dynamic malware reversing, super-timelines, mobile artifacts, and network PCAP carving.',
     challenge:
-      'Reconstructing real attacks requires correlating evidence across volatile RAM, disk hives, mobile filesystems, and raw packet captures without breaking chain of custody.',
+      'Modern intrusions leave fragmented evidence across RAM, NTFS/disk hives, Android partitions, and encrypted/raw network captures requiring disciplined chain-of-custody reconstruction.',
     solution:
-      'Investigated six lab and real-world evidence sets end to end—writing YARA signatures, reverse-engineering binaries, building Plaso super-timelines, and carving exfiltrated files from PCAPs.',
+      'Combined Volatility 3 & YARA memory hunting, Ghidra/x64dbg reverse engineering, Autopsy/Plaso/ALEAPP artifact triage, and Wireshark/Zeek PCAP carving into publication-grade incident reports.',
     metrics: [
-      { label: 'Cases closed', value: '6 investigations' },
-      { label: 'RAM capture', value: 'stuxnet.vmem' },
-      { label: 'Coverage', value: 'RAM · Disk · Net' },
+      { label: 'Investigations', value: '6 End-to-End' },
+      { label: 'Memory Sample', value: 'stuxnet.vmem' },
+      { label: 'Domains', value: 'RAM·Disk·Net' },
     ],
     highlights: [
-      'Hunted injected processes in stuxnet.vmem with Volatility 3 and custom YARA detection rules.',
-      'Disassembled and debugged malware samples in Ghidra and x64dbg.',
-      'Built timelines and extracted artifacts using Autopsy, Plaso, ALEAPP, Wireshark, and Zeek.',
+      'Volatile memory analysis on stuxnet.vmem using Volatility 3 plugins and custom YARA detection signatures.',
+      'Static & dynamic malware reverse engineering using Ghidra decompilation and x64dbg runtime debugging.',
+      'Disk super-timeline reconstruction (Autopsy, Plaso), Android mobile artifact extraction (ALEAPP), and PCAP credential/file carving (Wireshark, Zeek).',
     ],
     stack: ['Volatility 3', 'YARA', 'Ghidra', 'x64dbg', 'Autopsy', 'Plaso', 'ALEAPP', 'Wireshark', 'Zeek'],
     visualType: 'dfir-forensics',
   },
 ];
 
-export const CAPABILITIES: CapabilityRow[] = [
+export const SERVICES: ServiceItem[] = [
   {
     number: '01',
-    title: 'Multi-agent N8N & LLM workflows',
-    detail:
-      'Tool-calling pipelines that scrape, sanitize, route decisions across specialized agents, and sync directly with Airtable, CRMs, or internal databases.',
-    tools: 'N8N · LangChain · OpenAI o3 · GPT-4.1-mini · Groq · Ollama',
+    title: 'Multi-Agent AI & N8N Automation',
+    description:
+      'Hierarchical LLM workflows that replace brittle manual operations with reliable, tool-calling agent pipelines.',
+    deliverables: [
+      'OpenAI o3 / GPT-4.1 / Groq orchestration',
+      '12–20+ node N8N & LangChain pipelines',
+      'Web scraping, Airtable, CRM & ERP sync',
+    ],
+    icon: 'workflow',
   },
   {
     number: '02',
-    title: 'Full-stack web apps & APIs',
-    detail:
-      'React frontends, TypeScript/Python/PHP backends, fiscal or admission workflows, custom WordPress React themes, and serverless Vercel endpoints.',
-    tools: 'React 19 · TypeScript · FastAPI · NestJS · Laravel · PostgreSQL · Supabase',
+    title: 'Full-Stack Web & API Engineering',
+    description:
+      'Fast, maintainable production web platforms and microservices engineered from database schema to polished UI.',
+    deliverables: [
+      'React 19, TypeScript, Vite & Tailwind CSS',
+      'FastAPI, NestJS, Laravel 12 & PostgreSQL',
+      'Supabase, WordPress React themes & Vercel APIs',
+    ],
+    icon: 'code',
   },
   {
     number: '03',
-    title: 'Computer vision & applied AI tools',
-    detail:
-      'Portrait and document validation pipelines, voice-enabled admission chatbots (95% FAQ accuracy), and candidate-recruiter matching tools.',
-    tools: 'MediaPipe · OpenCV · rembg u2net · Streamlit · Prompt Engineering',
+    title: 'Computer Vision & Applied AI',
+    description:
+      'Production vision and NLP systems that run cleanly under real-world traffic with deterministic fallbacks.',
+    deliverables: [
+      'MediaPipe Face Mesh & OpenCV pipelines',
+      'Voice-enabled LLM chatbots & AI matchers',
+      'Hybrid cloud (Groq) + local (Ollama) inference',
+    ],
+    icon: 'eye',
   },
   {
     number: '04',
-    title: 'Load testing, QA & security forensics',
-    detail:
-      'Playwright end-to-end suites, Grafana k6 stress benchmarks up to 300+ concurrent users, anti-detect browser engineering, and DFIR triage.',
-    tools: 'Playwright · Grafana k6 · Jest · Volatility 3 · Ghidra · Wireshark',
+    title: 'QA Load Testing & Security Systems',
+    description:
+      'Verifying system resilience before launch through automated browser QA, stress benchmarking, and forensic rigor.',
+    deliverables: [
+      'Playwright E2E suites & Jest state verification',
+      'Grafana k6 high-concurrency load benchmarks',
+      'Anti-detect browsers & DFIR artifact analysis',
+    ],
+    icon: 'shield',
   },
 ];
 
@@ -283,10 +354,15 @@ export const EXPERIENCES: ExperienceItem[] = [
     role: 'Digital Forensics Intern — Dept. 06 (Cohort 1)',
     period: 'Sep 2026 – Oct 2026',
     location: 'Remote',
+    type: 'DFIR & Security',
+    summary:
+      'Conducted six end-to-end digital forensics and incident response investigations spanning memory, malware, disk, mobile, and network telemetry.',
     achievements: [
-      'Executed six end-to-end DFIR investigations covering volatile memory (stuxnet.vmem in Volatility 3 & YARA), malware reverse engineering (Ghidra, x64dbg), disk/mobile artifacts (Autopsy, Plaso, ALEAPP), and PCAP carving (Wireshark, Zeek).',
+      'Analyzed volatile memory dumps (stuxnet.vmem) with Volatility 3 and authored YARA rules for payload identification.',
+      'Performed static and dynamic malware reverse engineering in Ghidra and x64dbg alongside Autopsy, Plaso, and ALEAPP artifact triage.',
+      'Reconstructed network exfiltration channels via PCAP carving and protocol analysis in Wireshark and Zeek.',
     ],
-    stack: ['Volatility 3', 'YARA', 'Ghidra', 'x64dbg', 'Autopsy', 'Plaso', 'ALEAPP', 'Wireshark', 'Zeek'],
+    stack: ['Volatility 3', 'YARA', 'Ghidra', 'x64dbg', 'Autopsy', 'Plaso', 'Wireshark', 'Zeek'],
   },
   {
     id: 'almaec',
@@ -294,12 +370,15 @@ export const EXPERIENCES: ExperienceItem[] = [
     role: 'AI Developer Intern',
     period: 'Jun 2026 – Sep 2026',
     location: 'Faisalabad, Pakistan (On-site)',
+    type: 'Enterprise AI & Full-Stack',
+    summary:
+      'Engineered AI modules, fiscal state machines, QA benchmarks, and production corporate web applications across Almaec’s software portfolio.',
     achievements: [
-      'Contributed to a 29-module multi-tenant Enterprise POS Platform (NestJS, TypeScript, React, SQLite WAL, PostgreSQL), designing AI query/fraud modules and FBR/PRAL fiscal state machines (Jest).',
-      'Ran Playwright QA (100% UI pass) and Grafana k6 load tests sustaining 1,245 transactions at 100% success across 300 concurrent users.',
-      'Built and deployed React 19 + Vite + Supabase corporate websites (Almaec, Alliance Media, Uresoft), packaged a custom WordPress React theme, and implemented serverless Vercel email and newsletter APIs.',
+      'Contributed to a 29-module multi-tenant Enterprise POS Platform (NestJS, TypeScript, React, SQLite WAL, PostgreSQL), designing AI query/fraud modules and Jest-tested FBR/PRAL fiscal state machines.',
+      'Executed Playwright UI QA (100% pass rate) and Grafana k6 load tests sustaining 1,245 transactions at 100% success across 300 concurrent users.',
+      'Built and deployed React 19 + Vite + Supabase corporate sites (Almaec, Alliance Media, Uresoft), a custom WordPress React theme, and Vercel serverless email/newsletter APIs.',
     ],
-    stack: ['NestJS', 'TypeScript', 'React 19', 'PostgreSQL', 'Supabase', 'WordPress', 'Playwright', 'Grafana k6', 'Jest'],
+    stack: ['NestJS', 'TypeScript', 'React 19', 'PostgreSQL', 'Supabase', 'Playwright', 'Grafana k6', 'Jest'],
   },
   {
     id: 'nextech',
@@ -307,9 +386,13 @@ export const EXPERIENCES: ExperienceItem[] = [
     role: 'Web Development Intern',
     period: 'Jul 2025 – Sep 2025',
     location: 'Faisalabad, Pakistan',
+    type: 'Web & Applied AI',
+    summary:
+      'Delivered AI admission assistants, student portals, and desktop billing automation serving 500+ students.',
     achievements: [
-      'Built an AI Support Chatbot (JavaScript, LLM API with voice input) answering admission FAQs at 95% accuracy and cutting support tickets by 60%, plus a Python/Streamlit/SQLite Job Seeker & Recruiter AI Matcher.',
-      'Built responsive Matric, Intermediate, and Technical Education portals with PHP admission workflows and a desktop Fee Challan System (Python, Tkinter, ReportLab, PyInstaller) automating billing for 500+ students.',
+      'Engineered an AI Support Chatbot (JavaScript, LLM API with voice input) handling admission FAQs at 95% query accuracy and cutting support tickets by 60%.',
+      'Built a Python/Streamlit/SQLite Job Seeker & Recruiter AI Matcher for automated candidate-role screening.',
+      'Shipped responsive Matric, Intermediate, and Technical Education portals with PHP admission workflows and a Python/Tkinter/ReportLab Fee Challan desktop app automating billing for 500+ students.',
     ],
     stack: ['JavaScript', 'LLM API', 'Python', 'Streamlit', 'PHP', 'SQLite', 'Tkinter', 'ReportLab'],
   },
@@ -317,33 +400,114 @@ export const EXPERIENCES: ExperienceItem[] = [
 
 export const EDUCATION = {
   institution: 'The University of Faisalabad (TUF)',
-  degree: 'BS in Artificial Intelligence',
+  degree: 'Bachelor of Science in Artificial Intelligence',
   department: 'Department of Computer Sciences',
   period: '2023 – 2027',
   cgpa: '3.53',
   location: 'Faisalabad, Pakistan',
 };
 
-export const PUBLICATION = {
-  venue: '28th IEEE INMIC 2026',
-  status: 'Accepted · Camera-ready submitted · Forthcoming on IEEE Xplore',
-  title: 'Comparative Analysis of Tokenized and Conventional Green Debt in Renewable Energy Financing',
-  authors: 'H. Abbas, S. Zahid, M. Faisal Kamran* (Corresponding Author)',
-  year: '2026',
-  summary:
-    'As corresponding author, led empirical data analysis and propensity-score matching across 284 debt tranches (2021–2025), authored the LaTeX (IEEEtran) manuscript, and handled peer-review revisions through camera-ready submission.',
-  metrics: [
-    { value: '+14.62%', label: 'Capacity density (p < 0.001)' },
-    { value: '+12.77%', label: 'Electricity yield' },
-    { value: '96.43%', label: 'Capital allocation rate (CARR)' },
-    { value: '1.2 days', label: 'dMRV reporting latency' },
-  ],
-  dataset: '284 debt tranches (2021–2025)',
-};
+export const PUBLICATIONS: PublicationItem[] = [
+  {
+    id: 'inmic-2026-green-debt',
+    number: '01',
+    title: 'Comparative Analysis of Tokenized and Conventional Green Debt in Renewable Energy Financing',
+    venue: '28th IEEE INMIC 2026',
+    year: '2026',
+    status: 'Accepted',
+    statusLabel: 'Accepted · Camera-Ready Submitted · Forthcoming on IEEE Xplore',
+    domain: 'Sustainable FinTech & Empirical ML',
+    authors: 'H. Abbas, S. Zahid, M. Faisal Kamran* (Corresponding Author)',
+    abstract:
+      'Led empirical data analysis and 1:1 propensity-score matching across 284 green debt tranches (2021–2025) spanning five renewable energy sectors—demonstrating measurable physical additionality of tokenized green bonds over conventional debt. Authored the IEEEtran LaTeX manuscript and led peer-review revisions through camera-ready acceptance.',
+    metrics: [
+      { value: '+14.62%', label: 'Capacity Density (p < 0.001)' },
+      { value: '+12.77%', label: 'Electricity Yield Gain' },
+      { value: '96.43%', label: 'Capital Allocation Rate (CARR)' },
+      { value: '1.2 Days', label: 'dMRV Reporting Latency' },
+    ],
+    tags: ['Propensity-Score Matching', '284 Debt Tranches', 'IEEEtran LaTeX', 'Green Finance'],
+    featured: true,
+  },
+  {
+    id: 'rift-fl-concept-drift',
+    number: '02',
+    title:
+      'Beyond Concept Drift: Privacy-Preserving Recognition and Reuse of Recurring Behavioral States in Federated Learning',
+    venue: 'Federated Learning Research (RIFT-FL)',
+    year: '2026',
+    status: 'Manuscript',
+    statusLabel: 'Research Manuscript · Federated Learning',
+    domain: 'Federated Learning & Edge AI',
+    authors: 'M. Faisal Kamran et al.',
+    abstract:
+      'Addresses non-stationary time-series streams in decentralized edge and smart-meter networks where prior behavioral states re-emerge (e.g., seasonal or routine shifts), enabling privacy-preserving state recognition and model reuse instead of treating distribution shift as irreversible.',
+    tags: ['Federated Learning', 'Concept Drift', 'Smart-Meter Edge', 'Privacy-Preserving AI'],
+  },
+  {
+    id: 'synthetic-contamination-paradox',
+    number: '03',
+    title:
+      'The Synthetic Contamination Paradox: Understanding and Preventing Model Collapse in Federated Learning',
+    venue: 'Federated Learning Research',
+    year: '2026',
+    status: 'Manuscript',
+    statusLabel: 'Research Manuscript · Federated Learning',
+    domain: 'Federated Learning & Model Robustness',
+    authors: 'M. Faisal Kamran et al.',
+    abstract:
+      'Investigates how synthetic training records propagate across decentralized federated clients, diagnosing recursive model collapse dynamics and proposing detection and mitigation mechanisms to preserve generalization across federated rounds.',
+    tags: ['Model Collapse', 'Synthetic Data', 'Federated Learning', 'Robustness'],
+  },
+  {
+    id: 'greenfed-edge',
+    number: '04',
+    title: 'GreenFed-Edge: Energy and Carbon-Aware Federated Learning for Smart Grids',
+    venue: 'ICIT 2027 Track',
+    year: '2026',
+    status: 'Manuscript',
+    statusLabel: 'Research Manuscript · ICIT 2027',
+    domain: 'Green AI & Smart-Grid Systems',
+    authors: 'M. Faisal Kamran et al.',
+    abstract:
+      'Presents a trace-driven federated learning framework featuring JECU-Select, ranking wireless smart-grid clients jointly by radio energy consumption and regional carbon intensity while preventing accuracy degradation and stale compression residuals.',
+    tags: ['Carbon-Aware FL', 'Smart Grids', 'Edge Efficiency', 'JECU-Select'],
+  },
+  {
+    id: 'twinproof-fault-diagnosis',
+    number: '05',
+    title: 'TwinProof: Physics-Aware Synthetic Data Validation for Industrial Fault Diagnosis',
+    venue: 'ICIT 2027 Track',
+    year: '2026',
+    status: 'Manuscript',
+    statusLabel: 'Research Manuscript · ICIT 2027',
+    domain: 'Industrial AI & Digital Twins',
+    authors: 'M. Faisal Kamran et al.',
+    abstract:
+      'Introduces a physics-aware validation filter for synthetic fault datasets generated by digital twins and generative models—catching cross-sensor physical law violations that standard feature-distance or confidence filters overlook.',
+    tags: ['Digital Twins', 'Physics-Aware ML', 'Fault Diagnosis', 'Synthetic Validation'],
+  },
+  {
+    id: 'cognitive-slack-hci',
+    number: '06',
+    title:
+      'Cognitive Slack: Adaptive Framework for Explanation Depth in Time-Pressured AI-Assisted Decisions',
+    venue: 'HCI & Explainable AI Research',
+    year: '2026',
+    status: 'Manuscript',
+    statusLabel: 'Research Manuscript · HCI / XAI',
+    domain: 'Human-Computer Interaction & XAI',
+    authors: 'M. Faisal Kamran et al.',
+    abstract:
+      'Designs an adaptive explainable-AI framework that dynamically calibrates explanation depth to user cognitive slack under time pressure, balancing decision accuracy, override calibration, and cognitive load.',
+    tags: ['Explainable AI', 'Human-Computer Interaction', 'Decision Support', 'Cognitive Load'],
+  },
+];
 
 export const SKILL_GROUPS = [
   {
     category: 'AI & Automation',
+    code: '01',
     items: [
       'N8N (Multi-Agent & LangChain)',
       'OpenAI (o3, GPT-4.1-mini, GPT-4o-mini)',
@@ -357,27 +521,28 @@ export const SKILL_GROUPS = [
   },
   {
     category: 'Web & Backend',
+    code: '02',
     items: [
       'Python',
       'TypeScript',
       'JavaScript',
-      'React (18/19)',
+      'React (18 / 19)',
       'Vite',
-      'WordPress',
       'FastAPI',
-      'Laravel',
       'NestJS',
+      'Laravel',
       'Node.js',
       'Electron',
+      'WordPress',
       'PHP',
-      'SQL',
-      'PostgreSQL',
+      'SQL & PostgreSQL',
       'Supabase',
       'Airtable',
     ],
   },
   {
     category: 'Testing, Security & Tools',
+    code: '03',
     items: [
       'Playwright',
       'Grafana k6',
@@ -389,30 +554,30 @@ export const SKILL_GROUPS = [
       'Git',
       'Vercel',
       'Nginx',
-      'LaTeX',
+      'LaTeX (IEEEtran)',
     ],
   },
 ];
 
 export const FAQS: FaqItem[] = [
   {
-    question: 'What roles or contract work are you open to?',
+    question: 'What kind of roles and projects are you currently open to?',
     answer:
-      'Full-time or contract roles in AI automation (N8N/LangChain), backend/full-stack engineering (FastAPI, NestJS, React), and applied AI integrations—remote worldwide or on-site/hybrid in Pakistan.',
+      'I am open to AI Automation Engineer, Full-Stack Developer, and Applied AI roles (remote or Faisalabad/Lahore hybrid), as well as high-impact freelance builds involving N8N multi-agent workflows, FastAPI/React SaaS products, and AI integrations.',
   },
   {
-    question: 'How do you keep multi-agent workflows reliable in production?',
+    question: 'How do you make AI and N8N automations reliable in production?',
     answer:
-      'I split complex tasks into narrow agents with structured outputs, sanitize raw inputs before they reach the model, wire in local or secondary model fallbacks (such as Groq to Ollama), and test failure paths before handoff.',
+      'Instead of relying on one bloated prompt, I design hierarchical multi-agent architectures with strict JSON schemas, deterministic fallback chains (e.g., Groq cloud to local Ollama), DOM/input sanitization, and automated test harnesses.',
   },
   {
-    question: 'Can you handle frontend, backend, and deployment together?',
+    question: 'Do you handle both frontend polish and backend infrastructure?',
     answer:
-      'Yes. Most of my recent work covers the full path—React/TypeScript interfaces, FastAPI/NestJS/Laravel APIs, PostgreSQL or Supabase schemas, Playwright and Grafana k6 verification, and Vercel or Nginx deployment.',
+      'Yes. I ship end-to-end—from React 19 + TypeScript frontends and custom WordPress React themes to FastAPI, NestJS, Laravel, PostgreSQL/Supabase APIs, serverless Vercel endpoints, and Grafana k6 / Playwright verification.',
   },
   {
-    question: 'Where can I check your full resume or code?',
+    question: 'Can you share your full CV or walk through a technical case study?',
     answer:
-      'You can open my latest CV directly from the top navigation or footer, click any project card on this page for the architecture breakdown, or browse repositories on github.com/MFK867.',
+      'Absolutely—you can download my latest CV directly from the header or contact section, click any project card above to inspect its full technical breakdown, or reach out via email for a live demo.',
   },
 ];

@@ -1,5 +1,16 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowUpRight, Check, Copy } from 'lucide-react';
+import { motion } from 'framer-motion';
+import {
+  ArrowUpRight,
+  Check,
+  Copy,
+  Download,
+  Github,
+  Linkedin,
+  Mail,
+  Phone,
+  Send,
+} from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 
 export const ContactFooter: React.FC = () => {
@@ -40,7 +51,7 @@ export const ContactFooter: React.FC = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const subject = encodeURIComponent(
-      `Portfolio inquiry from ${formState.name || 'Visitor'}`
+      `Portfolio Inquiry from ${formState.name || 'Visitor'}`
     );
     const body = encodeURIComponent(
       `Hi Faisal,\n\n${formState.message}\n\n— ${formState.name}${
@@ -53,158 +64,197 @@ export const ContactFooter: React.FC = () => {
   };
 
   return (
-    <footer id="contact" className="scroll-mt-20 border-t border-line pb-12 pt-20 sm:pt-24">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="grid gap-12 lg:grid-cols-12">
-          {/* Left Direct Contact */}
-          <div className="lg:col-span-6">
-            <p className="font-mono text-[13px] text-ink-muted">06 / Contact</p>
-            <h2 className="mt-2 font-display text-3xl font-semibold tracking-[-0.03em] text-ink-primary sm:text-4xl">
-              Let’s talk about your project or role.
-            </h2>
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-ink-secondary sm:text-base">
-              Looking for someone to build N8N multi-agent workflows, FastAPI or NestJS backends,
-              or React web apps? Send a note here or write directly.
-            </p>
+    <footer id="contact" className="scroll-mt-24 border-t border-white/[0.06] pb-12 pt-20 sm:pt-28">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        {/* Signature Folioxa Ember CTA Card */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="relative overflow-hidden rounded-[28px] border border-white/[0.1] bg-surface p-7 sm:p-12"
+        >
+          <div className="pointer-events-none absolute inset-0 cta-ember-glow" />
 
-            <div className="mt-8 space-y-3 border-t border-line pt-6 text-sm">
-              <div className="flex items-center justify-between gap-4">
-                <span className="text-ink-muted">Email</span>
+          <div className="relative z-10 grid gap-10 lg:grid-cols-12 lg:items-start">
+            {/* Left Pitch */}
+            <div className="lg:col-span-6">
+              <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/40 px-3.5 py-1.5 text-xs text-ink-secondary">
+                <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                Open for full-time roles &amp; select freelance builds
+              </div>
+
+              <h2 className="mt-6 text-3xl font-bold leading-[1.06] tracking-[-0.035em] text-white sm:text-5xl">
+                Let’s build something{' '}
+                <span className="font-serif font-normal italic text-ink-secondary">
+                  that actually ships
+                </span>
+                <span className="text-accent">.</span>
+              </h2>
+
+              <p className="mt-4 max-w-md text-sm leading-relaxed text-ink-secondary sm:text-base">
+                Need a multi-agent N8N system, a production FastAPI/React platform, or an AI
+                engineer on your team? Reach out directly—I reply within 24 hours.
+              </p>
+
+              {/* Direct Contact Actions */}
+              <div className="mt-7 flex flex-wrap gap-2.5">
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-2 font-mono text-xs text-ink-primary transition-colors hover:text-white sm:text-sm"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/[0.12] bg-black/50 px-4 py-2.5 text-xs font-medium text-white transition-colors hover:border-accent/50 hover:bg-black/70"
                 >
                   {copied ? (
                     <>
-                      <Check className="h-3.5 w-3.5" />
+                      <Check className="h-3.5 w-3.5 text-emerald-400" />
                       Copied {PROFILE.email}
                     </>
                   ) : (
                     <>
+                      <Copy className="h-3.5 w-3.5 text-accent" />
                       {PROFILE.email}
-                      <Copy className="h-3.5 w-3.5 text-ink-muted" />
                     </>
                   )}
                 </button>
-              </div>
 
-              <div className="flex items-center justify-between gap-4">
-                <span className="text-ink-muted">Phone</span>
                 <a
                   href={PROFILE.phoneHref}
-                  className="font-mono text-xs text-ink-primary transition-colors hover:text-white sm:text-sm"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.03] px-4 py-2.5 text-xs font-medium text-ink-secondary transition-colors hover:border-white/25 hover:text-white"
                 >
+                  <Phone className="h-3.5 w-3.5 text-accent" />
                   {PROFILE.phone}
                 </a>
-              </div>
 
-              <div className="flex items-center justify-between gap-4">
-                <span className="text-ink-muted">Resume</span>
                 <a
                   href={PROFILE.cvPath}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-ink-primary underline decoration-line underline-offset-4 transition-colors hover:decoration-ink-primary"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.03] px-4 py-2.5 text-xs font-medium text-ink-secondary transition-colors hover:border-white/25 hover:text-white"
                 >
-                  Muhammad_Faisal_Kamran_CV.pdf
-                  <ArrowUpRight className="h-3.5 w-3.5 text-ink-muted" />
+                  <Download className="h-3.5 w-3.5" />
+                  Download CV
                 </a>
               </div>
             </div>
-          </div>
 
-          {/* Right Form */}
-          <form
-            onSubmit={handleSubmit}
-            className="rounded-lg border border-line bg-surface p-6 lg:col-span-6"
-          >
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div>
-                <label htmlFor="contact-name" className="block text-xs text-ink-secondary">
-                  Name
-                </label>
-                <input
-                  id="contact-name"
-                  type="text"
-                  required
-                  value={formState.name}
-                  onChange={(e) => setFormState({ ...formState, name: e.target.value })}
-                  placeholder="Your name"
-                  className="mt-1.5 w-full rounded-md border border-line bg-canvas px-3.5 py-2.5 text-sm text-ink-primary placeholder:text-ink-muted focus:border-white/40 focus:outline-none"
-                />
-              </div>
-              <div>
-                <label htmlFor="contact-email" className="block text-xs text-ink-secondary">
-                  Email
-                </label>
-                <input
-                  id="contact-email"
-                  type="email"
-                  required
-                  value={formState.email}
-                  onChange={(e) => setFormState({ ...formState, email: e.target.value })}
-                  placeholder="you@company.com"
-                  className="mt-1.5 w-full rounded-md border border-line bg-canvas px-3.5 py-2.5 text-sm text-ink-primary placeholder:text-ink-muted focus:border-white/40 focus:outline-none"
-                />
-              </div>
-            </div>
-
-            <div className="mt-4">
-              <label htmlFor="contact-message" className="block text-xs text-ink-secondary">
-                Message
-              </label>
-              <textarea
-                id="contact-message"
-                rows={4}
-                required
-                value={formState.message}
-                onChange={(e) => setFormState({ ...formState, message: e.target.value })}
-                placeholder="Share a quick overview of the role or project."
-                className="mt-1.5 w-full resize-none rounded-md border border-line bg-canvas px-3.5 py-2.5 text-sm text-ink-primary placeholder:text-ink-muted focus:border-white/40 focus:outline-none"
-              />
-            </div>
-
-            <button
-              type="submit"
-              className="mt-5 inline-flex w-full items-center justify-center rounded-md bg-accent px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-accent-hover"
+            {/* Right Interactive Quick-Message Form */}
+            <form
+              onSubmit={handleSubmit}
+              className="rounded-2xl border border-white/[0.09] bg-canvas/80 p-5 backdrop-blur-md sm:p-6 lg:col-span-6"
             >
-              {submitted ? 'Opening email client...' : 'Send message'}
-            </button>
-          </form>
-        </div>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label
+                    htmlFor="contact-name"
+                    className="block font-mono text-[11px] uppercase tracking-wider text-ink-muted"
+                  >
+                    Name
+                  </label>
+                  <input
+                    id="contact-name"
+                    type="text"
+                    required
+                    value={formState.name}
+                    onChange={(e) => setFormState({ ...formState, name: e.target.value })}
+                    placeholder="Alex Morgan"
+                    className="mt-1.5 w-full rounded-xl border border-white/[0.09] bg-surface px-3.5 py-2.5 text-sm text-white placeholder:text-ink-muted focus:border-accent/60 focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="contact-email"
+                    className="block font-mono text-[11px] uppercase tracking-wider text-ink-muted"
+                  >
+                    Email
+                  </label>
+                  <input
+                    id="contact-email"
+                    type="email"
+                    required
+                    value={formState.email}
+                    onChange={(e) => setFormState({ ...formState, email: e.target.value })}
+                    placeholder="alex@company.com"
+                    className="mt-1.5 w-full rounded-xl border border-white/[0.09] bg-surface px-3.5 py-2.5 text-sm text-white placeholder:text-ink-muted focus:border-accent/60 focus:outline-none"
+                  />
+                </div>
+              </div>
 
-        {/* Bottom Footer Row */}
-        <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-line pt-6 text-xs text-ink-muted sm:flex-row sm:items-center">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <span className="text-ink-secondary">© 2026 {PROFILE.name}</span>
-            <span>·</span>
+              <div className="mt-4">
+                <label
+                  htmlFor="contact-message"
+                  className="block font-mono text-[11px] uppercase tracking-wider text-ink-muted"
+                >
+                  Project or Role Details
+                </label>
+                <textarea
+                  id="contact-message"
+                  rows={3}
+                  required
+                  value={formState.message}
+                  onChange={(e) => setFormState({ ...formState, message: e.target.value })}
+                  placeholder="Tell me about the AI system, workflow, or role you're hiring for..."
+                  className="mt-1.5 w-full resize-none rounded-xl border border-white/[0.09] bg-surface px-3.5 py-2.5 text-sm text-white placeholder:text-ink-muted focus:border-accent/60 focus:outline-none"
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-semibold text-white transition-all hover:bg-accent-hover"
+              >
+                {submitted ? (
+                  <>
+                    <Check className="h-4 w-4" />
+                    Opening Email Client...
+                  </>
+                ) : (
+                  <>
+                    <Send className="h-4 w-4" />
+                    Send Message
+                  </>
+                )}
+              </button>
+            </form>
+          </div>
+        </motion.div>
+
+        {/* Bottom Editorial Footer Bar */}
+        <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-white/[0.06] pt-6 text-xs text-ink-muted sm:flex-row sm:items-center">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <span className="font-medium text-ink-secondary">
+              © 2026 {PROFILE.name}
+            </span>
+            <span className="hidden sm:inline">•</span>
             <span className="font-mono">
-              {PROFILE.location} {localTime ? `(${localTime})` : ''}
+              {PROFILE.location} {localTime ? `· ${localTime}` : ''}
             </span>
           </div>
 
-          <div className="flex items-center gap-5">
+          <div className="flex flex-wrap items-center gap-4">
             <a
               href={PROFILE.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors hover:text-ink-primary"
+              className="inline-flex items-center gap-1 text-ink-secondary transition-colors hover:text-white"
             >
+              <Github className="h-3.5 w-3.5" />
               GitHub
+              <ArrowUpRight className="h-3 w-3" />
             </a>
             <a
               href={PROFILE.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors hover:text-ink-primary"
+              className="inline-flex items-center gap-1 text-ink-secondary transition-colors hover:text-white"
             >
+              <Linkedin className="h-3.5 w-3.5" />
               LinkedIn
+              <ArrowUpRight className="h-3 w-3" />
             </a>
             <a
               href={`mailto:${PROFILE.email}`}
-              className="transition-colors hover:text-ink-primary"
+              className="inline-flex items-center gap-1 text-ink-secondary transition-colors hover:text-white"
             >
+              <Mail className="h-3.5 w-3.5" />
               Email
             </a>
           </div>

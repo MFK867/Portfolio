@@ -4,24 +4,33 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        display: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
-        sans: ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],
-        mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       colors: {
-        canvas: '#0B0B0C',
-        surface: '#121214',
-        elevated: '#18181B',
-        line: '#232327',
+        canvas: '#0A0A0C',
+        surface: '#111114',
+        elevated: '#17171B',
         accent: {
           DEFAULT: '#FF5500',
-          hover: '#E84D00',
+          hover: '#FF6B1F',
+          soft: 'rgba(255, 85, 0, 0.12)',
         },
         ink: {
-          primary: '#F3F3F0',
-          secondary: '#A0A0A8',
-          muted: '#6E6E77',
+          primary: '#F5F5F7',
+          secondary: '#9E9EA8',
+          muted: '#666670',
         },
+      },
+      keyframes: {
+        marquee: {
+          '0%': { transform: 'translateX(0%)' },
+          '100%': { transform: 'translateX(-50%)' },
+        },
+      },
+      animation: {
+        marquee: 'marquee 38s linear infinite',
       },
     },
   },
